@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trial_scout",
+      "front_man": "trial_scout_assistant",
+      "aliases": [
+        "trial_scout",
+        "trial_scout_assistant"
+      ],
+      "url": "trial_scout"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
