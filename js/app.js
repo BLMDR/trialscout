@@ -72,7 +72,7 @@ class TrialScoutPage {
    * :return: The element or null.
    */
   static byId(id) {
-    return typeof document === "undefined" ? null : TrialScoutPage.byId(id);
+    return typeof document === "undefined" ? null : document.getElementById(id);
   }
 
   constructor() {
