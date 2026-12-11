@@ -66,7 +66,7 @@ class BridgeActions {
         additionalProperties: false,
         required: ["nctId"],
         properties: {
-          nctId: { type: "string", pattern: "^NCT[0-9]{8}$", description: "The NCT number, such as NCT05645107." },
+          nctId: { type: "string", minLength: 11, maxLength: 11, description: "The NCT number, such as NCT05645107." },
           country: { type: "string", maxLength: 60, description: "Optional country in English whose sites to list first." },
         },
       },
