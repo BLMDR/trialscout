@@ -399,9 +399,17 @@ class TrialScoutPage {
       }
       select.value = "cll";
     }
+    form?.conditionText?.addEventListener("input", () => {
+      if (form.conditionText.value.trim()) form.condition.value = "other";
+    });
+    form?.condition?.addEventListener("change", () => {
+      if (form.condition.value !== "other") form.conditionText.value = "";
+    });
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
-      const condition = form.condition.value === "other" ? form.conditionText.value : form.condition.value;
+      // A diagnosis typed by hand wins over the list, so "CMML" typed while CLL is selected searches CMML.
+      const typed = form.conditionText.value.trim();
+      const condition = typed || (form.condition.value === "other" ? "" : form.condition.value);
       this.search({
         condition, keyword: form.keyword.value, country: form.country.value,
         phase: form.phase.value, status: form.status.value,

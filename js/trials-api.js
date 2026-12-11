@@ -18,6 +18,7 @@ export class TrialsApi {
     all: "acute lymphoblastic leukemia",
     cll: "chronic lymphocytic leukemia",
     cml: "chronic myeloid leukemia",
+    cmml: "chronic myelomonocytic leukemia",
     mds: "myelodysplastic syndromes",
     mf: "myelofibrosis",
     pv: "polycythemia vera",
