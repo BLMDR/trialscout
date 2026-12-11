@@ -57,7 +57,7 @@ class SiteActions {
         additionalProperties: false,
         required: ["nctId"],
         properties: {
-          nctId: { type: "string", pattern: "^NCT[0-9]{8}$", description: "The NCT number, such as NCT05645107." },
+          nctId: { type: "string", minLength: 11, maxLength: 11, description: "The NCT number, such as NCT05645107." },
           country: { type: "string", maxLength: 60, description: "Optional country in English whose sites to list first." },
         },
       },
@@ -74,7 +74,7 @@ class SiteActions {
         type: "object",
         additionalProperties: false,
         required: ["nctId"],
-        properties: { nctId: { type: "string", pattern: "^NCT[0-9]{8}$", description: "The NCT number." } },
+        properties: { nctId: { type: "string", minLength: 11, maxLength: 11, description: "The NCT number." } },
       },
       execute: (args) => App.page.addToShortlist(args.nctId),
     };
@@ -89,7 +89,7 @@ class SiteActions {
         type: "object",
         additionalProperties: false,
         required: ["nctId"],
-        properties: { nctId: { type: "string", pattern: "^NCT[0-9]{8}$", description: "The NCT number." } },
+        properties: { nctId: { type: "string", minLength: 11, maxLength: 11, description: "The NCT number." } },
       },
       execute: (args) => App.page.removeFromShortlist(args.nctId),
     };
