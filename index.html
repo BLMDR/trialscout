@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TrialScout — find blood cancer clinical trials, ask in any language</title>
+    <meta name="description" content="TrialScout is an open agentic website that finds clinical trials for blood cancers and blood disorders in live ClinicalTrials.gov data. Ask in any language; other agent sites can call it too.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="logo" href="#top" aria-label="TrialScout home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#8a1c2b" stroke-width="3"/><path d="M13 7c-2.6 3.2-3.9 5.4-3.9 7.1a3.9 3.9 0 0 0 7.8 0C16.9 12.4 15.6 10.2 13 7z" fill="#8a1c2b"/><path d="M20 20l8 8" stroke="#8a1c2b" stroke-width="3.4" stroke-linecap="round"/></svg>
+          TrialScout
+        </a>
+        <nav aria-label="Main navigation"><a href="#find">Find trials</a><a href="#shortlist-panel">Shortlist</a><a href="#assistant">Ask TrialScout</a><a href="#how">For agents</a></nav>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="hero" aria-labelledby="hero-heading">
+        <h1 id="hero-heading">Find clinical trials for blood cancers — and ask about them in your own language.</h1>
+        <p class="lead">Many patients with leukemia, lymphoma, myeloma or bone marrow failure never hear about a trial that could help them. TrialScout searches live ClinicalTrials.gov records, explains who can join in plain words, and prepares a sheet to discuss with your hematologist. Any other agentic website — a clinic, a patient group — can call TrialScout's agent too.</p>
+        <ul class="pill-row" aria-label="What TrialScout covers">
+          <li>Leukemias</li><li>Lymphomas</li><li>Myeloma</li><li>MDS &amp; MPN</li><li>Aplastic anemia</li><li>Transplant &amp; GVHD</li>
+        </ul>
+      </section>
+
+      <section id="find" class="panel" aria-labelledby="find-heading">
+        <h2 id="find-heading">Find trials</h2>
+        <form id="search-form" class="search">
+          <label class="span2">Condition
+            <select name="condition"><option value="other">Other (type below)</option></select>
+          </label>
+          <label class="span2">Other condition (in English)
+            <input name="conditionText" placeholder="e.g. mantle cell lymphoma" maxlength="120">
+          </label>
+          <label class="span2">Keyword (optional)
+            <input name="keyword" placeholder="e.g. CAR-T, venetoclax, transplant" maxlength="120">
+          </label>
+          <label class="span2">Country
+            <select name="country">
+              <option value="">Any country</option>
+              <option>Ukraine</option><option>Poland</option><option>Germany</option><option>Czechia</option>
+              <option>Austria</option><option>Spain</option><option>Italy</option><option>France</option>
+              <option>United Kingdom</option><option>United States</option><option>Canada</option><option>Israel</option>
+            </select>
+          </label>
+          <label>Phase
+            <select name="phase">
+              <option value="">Any</option><option value="PHASE1">Phase 1</option><option value="PHASE2">Phase 2</option>
+              <option value="PHASE3">Phase 3</option><option value="PHASE4">Phase 4</option>
+            </select>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="OPEN">Open to join</option><option value="RECRUITING">Recruiting now</option>
+              <option value="NOT_YET_RECRUITING">Opening soon</option><option value="ACTIVE_NOT_RECRUITING">Active, closed</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Search ClinicalTrials.gov</button>
+        </form>
+      </section>
+
+      <div class="layout">
+        <section aria-label="Results">
+          <div id="results"><p class="result-count">Choose a condition and search. Results come live from ClinicalTrials.gov.</p></div>
+          <section id="details" class="panel" aria-labelledby="details-heading" hidden></section>
+          <section id="sheet" class="panel" aria-labelledby="sheet-heading" hidden></section>
+        </section>
+        <aside>
+          <div id="shortlist-panel" class="panel">
+            <h2>My shortlist (<span id="shortlist-count">0</span>)</h2>
+            <ol id="shortlist"></ol>
+            <button type="button" class="btn" data-action="sheet">Discussion sheet for my doctor</button>
+            <p class="assistant-note">The shortlist stays in this browser.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask TrialScout</h2>
+        <p>Describe the diagnosis in any language. The assistant searches live trials, explains eligibility criteria in plain words, keeps your shortlist and prepares a sheet for your doctor. It never decides who can join.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="how" aria-labelledby="how-heading">
+        <h2 id="how-heading">An open agentic website</h2>
+        <div class="how">
+          <div><h3>Open network file</h3><p>The agent network is public JSON: <a href="trial_scout.network.json">trial_scout.network.json</a>, listed in <a href="agent-manifest.json">agent-manifest.json</a>.</p></div>
+          <div><h3>Runs in your browser</h3><p>No server. You choose the AI provider and key. Trial data comes straight from ClinicalTrials.gov.</p></div>
+          <div><h3>Callable by other sites</h3><p>Clinic and patient-group sites can call TrialScout's network to search trials and read trial details for their own visitors.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p><strong>Information, not medical advice.</strong> Only a trial's team decides who can join, after screening. Discuss any trial with your treating hematologist.</p>
+        <p>Trial data: <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a>, U.S. National Library of Medicine. TrialScout is not affiliated with ClinicalTrials.gov, NLM or any trial sponsor.</p>
+        <p>Built for the Open Agentic Web Challenge by a hematologist and transplant physician from Ukraine, with AI assistance.</p>
+      </div>
+    </footer>
+  </body>
+</html>

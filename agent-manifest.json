@@ -1,0 +1,84 @@
+{
+  "brand": "TrialScout Assistant",
+  "networks": [
+    {
+      "name": "trial_scout",
+      "front_man": "trial_scout_assistant",
+      "hocon": "./trial_scout.network.json",
+      "description": "Find clinical trials for blood cancers and blood disorders in live ClinicalTrials.gov data, ask about them in any language, keep a shortlist and prepare a sheet for your doctor.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "clinical-trials",
+        "hematology"
+      ],
+      "sample_queries": [
+        "Find recruiting trials for chronic lymphocytic leukemia in Poland.",
+        "Моїй мамі 67 років, у неї мієлофіброз. Чи є в Європі клінічні дослідження, які зараз набирають пацієнтів?",
+        "Who can join trial NCT05645107? Explain the criteria in plain words.",
+        "Add trial NCT05645107 to my shortlist and make a sheet for my doctor.",
+        "Can you enroll me in a trial or tell me which treatment is best for my AML?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agent and page-local actions only. Page actions read public study records from ClinicalTrials.gov."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trial_scout",
+    "front_man": "trial_scout_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8a1c2b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "trial_scout",
+        "front_man": "trial_scout_assistant",
+        "aliases": [
+          "trial_scout",
+          "trial_scout_assistant"
+        ],
+        "url": "trial_scout"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_page_state",
+      "search_trials",
+      "get_trial_details",
+      "add_to_shortlist",
+      "remove_from_shortlist",
+      "open_discussion_sheet"
+    ]
+  }
+}
