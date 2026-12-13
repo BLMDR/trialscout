@@ -32,7 +32,7 @@ export class OpenRouterConnect {
    * The model a connected setup uses. It is free and makes tool calls, and its free
    * provider does not train on prompts. The visitor can pick another one in the panel.
    */
-  static MODEL = "google/gemma-4-31b-it:free";
+  static MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free";
 
   /**
    * Every OpenRouter API key starts with this.
